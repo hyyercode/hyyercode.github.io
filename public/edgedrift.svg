@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64" role="img" aria-label="EdgeDrift symbol">
+<g id="signal-drift">
+  <path fill="#28D9ED" d="M0 26H66L90 4H120V12H93L69 34H0ZM0 41H128V49H0ZM0 56H128V64H0Z"/>
+  <circle fill="#FFB347" cx="120" cy="8" r="8"/>
+</g>
+</svg>
