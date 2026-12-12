@@ -1,0 +1,54 @@
+name: HyyerCode Labs Pages
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions: {}
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://hyyercode.github.io/' }}
+  PUBLIC_EDGEDRIFT_URL: ${{ vars.PUBLIC_EDGEDRIFT_URL || 'https://edgedrift.github.io/' }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npx --no-install tsc --noEmit
+      - name: Reject local targets and non-site files
+        run: |
+          test -f dist/index.html
+          grep -Fq "href=\"${PUBLIC_EDGEDRIFT_URL}\"" dist/index.html
+          if grep -rIlE 'localhost|127[.]0[.]0[.]1|file://|/Users/|/home/|/workspace/' dist; then exit 1; fi
+          if find dist -type f \( -name '*.log' -o -name '*.pdf' -o -name '*.tex' -o -name '.env*' -o -name '*.pem' \) | grep -q .; then exit 1; fi
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: dist/
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: release
+        uses: actions/deploy-pages@v4
