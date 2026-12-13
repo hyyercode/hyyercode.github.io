@@ -7,8 +7,8 @@ on:
 permissions: {}
 env:
   ASTRO_TELEMETRY_DISABLED: '1'
-  SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://hyyercode.github.io/' }}
-  PUBLIC_EDGEDRIFT_URL: ${{ vars.PUBLIC_EDGEDRIFT_URL || 'https://edgedrift.github.io/' }}
+  SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://hyyercode.com/' }}
+  PUBLIC_EDGEDRIFT_URL: ${{ vars.PUBLIC_EDGEDRIFT_URL || 'https://edgedrift.io/' }}
 jobs:
   build:
     runs-on: ubuntu-latest
