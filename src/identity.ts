@@ -6,7 +6,7 @@ export const studio = {
 } as const;
 
 export function projectURL(value?: string): string {
-  const url = value?.trim() || 'https://edgedrift.io/';
+  const url = value?.trim() || 'https://edgedrift.github.io/';
   if (/^\.{1,2}\/[-\w./]+$/.test(url)) return url;
   const { protocol, hostname, username, password, href } = new URL(url);
   const local = protocol === 'http:' && ['localhost', '127.0.0.1'].includes(hostname);

@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64" role="img" aria-label="EdgeDrift symbol">
-<g id="signal-drift">
-  <path fill="#28D9ED" d="M0 26H66L90 4H120V12H93L69 34H0ZM0 41H128V49H0ZM0 56H128V64H0Z"/>
-  <circle fill="#FFB347" cx="120" cy="8" r="8"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="EdgeDrift icon">
+  <defs>
+    <linearGradient id="edGradDark" x1="8" y1="26" x2="53" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28D9ED"/>
+      <stop offset="58%" stop-color="#28D9ED"/>
+      <stop offset="100%" stop-color="#FFB347"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="8" y1="48" x2="54" y2="48" stroke="#28D9ED"/>
+    <line x1="8" y1="37" x2="54" y2="37" stroke="#28D9ED"/>
+    <path d="M 8 26 L 26 26 C 35 26 42 21 53 14" stroke="url(#edGradDark)"/>
+  </g>
+  <circle cx="53" cy="14" r="8" fill="#FFB347" opacity="0.22"/>
+  <circle cx="53" cy="14" r="4.6" fill="#FFB347"/>
 </svg>

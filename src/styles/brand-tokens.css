@@ -1,0 +1,28 @@
+/* HyyerCode Labs — Swiss Editorial Design Tokens */
+:root {
+  /* Core Light Surfaces */
+  --hc-paper: #F7F7F0;
+  --hc-surface: #FFFFFF;
+  --hc-ink: #191D1C;
+  --hc-body: #424845;
+  --hc-line: #CCCEC8;
+
+  /* Brand Accents */
+  --hc-signal: #00BECE;
+  --hc-focus: #006E79;
+
+  /* Shared Dark Bridge (Featured Project / EdgeDrift Band) */
+  --hc-navy: #081626;
+  --hc-frost: #F2F7FB;
+  --hc-cyan: #28D9ED;
+
+  /* Typography */
+  --hc-font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --hc-font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Layout & Grid */
+  --hc-max-width: 1200px;
+  --hc-border-width: 1px;
+  --hc-radius-none: 0px;
+  --hc-radius-sm: 2px;
+}
